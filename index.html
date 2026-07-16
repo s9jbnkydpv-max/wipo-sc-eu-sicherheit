@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Europas Sicherheit im Umbruch — Q2b (WiPo Sc)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#101826;
+  --ink-2:#1b2436;
+  --ink-soft:#2a3550;
+  --paper:#ece6d6;
+  --paper-2:#f4efe2;
+  --paper-line:#c9bfa4;
+  --gold:#c69a44;
+  --gold-deep:#a07a2e;
+  --brick:#9c4a3c;
+  --brick-deep:#7d3a2f;
+  --steel:#4f7f97;
+  --steel-deep:#3a6274;
+  --text-on-ink:#e9e3d2;
+  --text-on-ink-dim:#a9b0c4;
+  --text-on-paper:#1b2436;
+  --text-on-paper-dim:#5b5443;
+  --radius:2px;
+  --serif:'Newsreader', Georgia, serif;
+  --sans:'IBM Plex Sans', system-ui, sans-serif;
+  --mono:'IBM Plex Mono', monospace;
+  --shadow: 0 8px 24px rgba(16,24,38,.25);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--ink);
+  color:var(--text-on-ink);
+  font-family:var(--sans);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--gold);color:var(--ink);}
+a{color:var(--steel);}
+a:hover{color:var(--gold);}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+
+.eyebrow{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+.eyebrow.on-paper{color:var(--brick-deep);}
+
+/* ===== Masthead ===== */
+.masthead{
+  border-bottom:1px solid rgba(233,227,210,.15);
+  padding:18px clamp(16px,4vw,48px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  position:sticky;
+  top:0;
+  background:rgba(16,24,38,.92);
+  backdrop-filter:blur(6px);
+  z-index:50;
+}
+.masthead .brand{display:flex;flex-direction:column;gap:2px;}
+.masthead .brand .title{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:1.15rem;
+  color:var(--text-on-ink);
+  letter-spacing:.01em;
+}
+.masthead .brand .kurs{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;}
+.masthead .stamp{
+  font-family:var(--mono);
+  font-size:.68rem;
+  color:var(--text-on-ink-dim);
+  border:1px solid rgba(233,227,210,.25);
+  padding:6px 10px;
+  border-radius:var(--radius);
+  text-align:right;
+  line-height:1.4;
+  white-space:nowrap;
+}
+
+/* ===== Hero ===== */
+.hero{
+  padding:56px clamp(16px,4vw,48px) 40px;
+  border-bottom:1px solid rgba(233,227,210,.15);
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:"";
+  position:absolute; inset:0;
+  background:
+    linear-gradient(180deg, rgba(198,154,68,.06), transparent 40%),
+    repeating-linear-gradient(90deg, rgba(233,227,210,.035) 0 1px, transparent 1px 120px);
+  pointer-events:none;
+}
+.hero-inner{max-width:980px;position:relative;}
+.hero h1{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(2.1rem,4.4vw,3.4rem);
+  line-height:1.08;
+  margin:14px 0 18px;
+  letter-spacing:-.01em;
+}
+.hero h1 em{font-style:italic;color:var(--gold);}
+.hero p.lead{
+  max-width:62ch;
+  color:var(--text-on-ink-dim);
+  font-size:1.05rem;
+}
+.hero .docline{
+  margin-top:26px;
+  display:flex;
+  gap:22px;
+  flex-wrap:wrap;
+  font-family:var(--mono);
+  font-size:.72rem;
+  color:var(--text-on-ink-dim);
+  border-top:1px dashed rgba(233,227,210,.25);
+  padding-top:14px;
+}
+.hero .docline b{color:var(--text-on-ink);font-weight:600;}
+
+/* ===== Dossier Nav ===== */
+.dossier-nav{
+  position:sticky; top:64px; z-index:40;
+  display:flex;
+  gap:2px;
+  padding:0 clamp(16px,4vw,48px);
+  background:var(--ink);
+  border-bottom:1px solid rgba(233,227,210,.15);
+  overflow-x:auto;
+  scrollbar-width:thin;
+}
+.dossier-nav button{
+  font-family:var(--mono);
+  font-size:.74rem;
+  letter-spacing:.03em;
+  background:var(--ink-2);
+  color:var(--text-on-ink-dim);
+  border:none;
+  border-top:3px solid transparent;
+  padding:13px 16px 10px;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:all .15s ease;
+}
+.dossier-nav button .n{color:var(--gold);margin-right:7px;}
+.dossier-nav button:hover{color:var(--text-on-ink);background:var(--ink-soft);}
+.dossier-nav button.active{
+  color:var(--paper-2);
+  background:var(--ink-soft);
+  border-top-color:var(--gold);
+}
+
+/* ===== Main / Modules ===== */
+main{padding:44px clamp(16px,4vw,48px) 100px;max-width:1180px;margin:0 auto;}
+.module{display:none;animation:fade .35s ease;}
+.module.active{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+.module-head{margin-bottom:32px;max-width:80ch;}
+.module-head h2{
+  font-family:var(--serif);
+  font-size:clamp(1.6rem,2.6vw,2.2rem);
+  font-weight:600;
+  margin:8px 0 10px;
+  color:var(--paper-2);
+}
+.module-head p{color:var(--text-on-ink-dim);}
+
+.panel{
+  background:var(--paper);
+  color:var(--text-on-paper);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:26px clamp(18px,3vw,34px);
+  margin-bottom:22px;
+  border:1px solid var(--paper-line);
+}
+.panel h3{
+  font-family:var(--serif);
+  font-size:1.25rem;
+  font-weight:600;
+  margin:0 0 10px;
+  color:var(--ink-2);
+}
+.panel h4{font-family:var(--sans);font-size:.95rem;font-weight:600;margin:0 0 6px;color:var(--brick-deep);}
+.panel p{margin:0 0 10px;color:var(--text-on-paper);}
+.panel p:last-child{margin-bottom:0;}
+.panel small,.hint{color:var(--text-on-paper-dim);}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+@media (max-width:820px){.grid-2,.grid-3{grid-template-columns:1fr;}}
+
+/* Accordion / Glossar */
+.acc-item{border-bottom:1px solid var(--paper-line);}
+.acc-item:last-child{border-bottom:none;}
+.acc-btn{
+  width:100%;text-align:left;background:none;border:none;
+  font-family:var(--sans);font-weight:600;font-size:.98rem;color:var(--ink-2);
+  padding:14px 4px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;
+}
+.acc-btn .tag{font-family:var(--mono);font-size:.68rem;color:var(--brick-deep);border:1px solid var(--brick-deep);padding:2px 6px;border-radius:2px;white-space:nowrap;}
+.acc-btn:hover{color:var(--brick-deep);}
+.acc-btn::after{content:"+";font-family:var(--mono);font-size:1rem;color:var(--gold-deep);flex:none;}
+.acc-item.open .acc-btn::after{content:"–";}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .25s ease;}
+.acc-item.open .acc-body{max-height:900px;}
+.acc-body-inner{padding:0 4px 16px;color:var(--text-on-paper);font-size:.95rem;}
+
+/* Timeline */
+.timeline{position:relative;padding-left:26px;border-left:2px solid var(--paper-line);}
+.tl-item{position:relative;padding-bottom:26px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-item::before{
+  content:"";position:absolute;left:-33px;top:4px;width:12px;height:12px;border-radius:50%;
+  background:var(--gold);border:2px solid var(--paper);
+}
+.tl-date{font-family:var(--mono);font-size:.72rem;color:var(--brick-deep);letter-spacing:.04em;}
+.tl-title{font-family:var(--serif);font-weight:600;font-size:1.08rem;margin:3px 0 5px;color:var(--ink-2);}
+.tl-text{font-size:.94rem;}
+.tl-src{margin-top:6px;font-size:.82rem;}
+.tl-src a{font-family:var(--mono);}
+
+/* buttons */
+.btn{
+  font-family:var(--sans);font-weight:600;font-size:.85rem;
+  background:var(--ink-2);color:var(--paper-2);border:1px solid var(--ink-2);
+  padding:9px 16px;border-radius:2px;cursor:pointer;transition:all .15s ease;
+}
+.btn:hover{background:var(--gold-deep);border-color:var(--gold-deep);color:#fff;}
+.btn.ghost{background:transparent;color:var(--ink-2);border:1px solid var(--ink-2);}
+.btn.ghost:hover{background:var(--ink-2);color:var(--paper-2);}
+.btn.brick{background:var(--brick);border-color:var(--brick);color:#fff;}
+.btn.brick:hover{background:var(--brick-deep);border-color:var(--brick-deep);}
+.btn:disabled{opacity:.4;cursor:not-allowed;}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+
+/* chips / selectable */
+.chip{
+  display:inline-block;font-family:var(--sans);font-size:.85rem;font-weight:500;
+  background:var(--paper-2);border:1px solid var(--paper-line);color:var(--ink-2);
+  padding:8px 14px;border-radius:20px;cursor:pointer;transition:all .15s ease;margin:0 8px 8px 0;
+}
+.chip:hover{border-color:var(--gold-deep);}
+.chip.selected{background:var(--ink-2);color:var(--paper-2);border-color:var(--ink-2);}
+.chip small{display:block;font-family:var(--mono);font-size:.66rem;opacity:.7;}
+
+/* level tabs (Schreibhilfen) */
+.level-tabs{display:flex;gap:8px;margin:14px 0 12px;flex-wrap:wrap;}
+.level-tabs button{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.03em;
+  background:var(--paper-2);border:1px solid var(--paper-line);color:var(--text-on-paper-dim);
+  padding:7px 12px;border-radius:20px;cursor:pointer;
+}
+.level-tabs button.active{background:var(--brick);border-color:var(--brick);color:#fff;}
+.level-body{display:none;}
+.level-body.active{display:block;}
+.level-body ul{margin:0;padding-left:20px;}
+.level-body li{margin-bottom:7px;font-size:.94rem;}
+
+/* KI box */
+.ki-box{
+  border:1px dashed var(--steel-deep);background:rgba(79,127,151,.08);
+  border-radius:2px;padding:14px 16px;margin-top:16px;
+}
+.ki-box .eyebrow{color:var(--steel-deep);}
+.ki-box ul{margin:8px 0 0;padding-left:20px;}
+.ki-box li{margin-bottom:5px;font-size:.9rem;}
+
+/* reveal boxes (Hilfestellung / Musterlösung) */
+.reveal{border-top:1px solid var(--paper-line);margin-top:16px;padding-top:14px;}
+.reveal-body{display:none;background:var(--paper-2);border:1px solid var(--paper-line);padding:14px 16px;margin-top:10px;border-radius:2px;}
+.reveal-body.open{display:block;}
+
+/* method cards */
+.method-card{border:1px solid var(--paper-line);border-radius:2px;padding:18px;background:var(--paper-2);}
+.method-card .comp{font-family:var(--mono);font-size:.68rem;color:var(--steel-deep);letter-spacing:.04em;text-transform:uppercase;}
+.method-card h4{margin-top:8px;}
+.role-card{border-left:3px solid var(--gold-deep);padding:10px 14px;margin-bottom:10px;background:#fff9;}
+.role-card b{font-family:var(--serif);}
+
+/* perspective cards */
+.persp-card{border:1px solid var(--paper-line);border-radius:2px;padding:16px;background:var(--paper-2);}
+.persp-card .who{font-family:var(--serif);font-weight:600;font-size:1.05rem;color:var(--ink-2);}
+.persp-card .stance{font-family:var(--mono);font-size:.68rem;color:var(--brick-deep);text-transform:uppercase;letter-spacing:.03em;display:block;margin:2px 0 8px;}
+
+/* generator */
+.wizard-step{display:none;}
+.wizard-step.active{display:block;}
+.wizard-progress{display:flex;gap:6px;margin-bottom:22px;}
+.wizard-progress span{height:4px;flex:1;background:rgba(233,227,210,.2);border-radius:2px;}
+.wizard-progress span.done{background:var(--gold);}
+.result-box{border:2px solid var(--gold-deep);background:var(--paper-2);padding:20px;border-radius:2px;margin-top:6px;}
+.result-box .op-tag{font-family:var(--mono);font-size:.68rem;background:var(--brick);color:#fff;padding:3px 8px;border-radius:2px;letter-spacing:.05em;}
+.result-box .task-text{font-family:var(--serif);font-size:1.15rem;line-height:1.5;margin:12px 0;color:var(--ink-2);}
+.src-list{list-style:none;margin:0;padding:0;}
+.src-list li{padding:6px 0;border-bottom:1px dotted var(--paper-line);font-size:.88rem;}
+.src-list li:last-child{border-bottom:none;}
+
+footer{
+  padding:28px clamp(16px,4vw,48px);border-top:1px solid rgba(233,227,210,.15);
+  font-family:var(--mono);font-size:.72rem;color:var(--text-on-ink-dim);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+}
+
+@media (max-width:600px){
+  .masthead{flex-direction:column;align-items:flex-start;gap:8px;}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="brand">
+    <span class="title">Europas Sicherheit im Umbruch</span>
+    <span class="kurs">Q2b (WiPo Sc) — Erhöhtes Niveau</span>
+  </div>
+  <div class="stamp">ARBEITSMATERIAL&nbsp;·&nbsp;DOK.-NR. Q2b/ESVP-01<br>STAND: JULI 2026</div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">Lagebericht · Modul-Dossier</span>
+    <h1>Europas Sicherheit im Umbruch — <em>selbstständig erschließen, differenziert urteilen</em></h1>
+    <p class="lead">Diese Lernplattform begleitet Sie durch das Thema europäische Sicherheits- und Verteidigungspolitik: von den institutionellen Grundlagen über die aktuelle Lage und unterschiedliche Perspektiven bis zum eigenständig formulierten, reflektierten Urteil. Arbeiten Sie sich modulweise vor — die Reihenfolge folgt einer sinnvollen Progression, ist aber nicht zwingend.</p>
+    <div class="docline">
+      <span><b>6 Module</b> · Grundlagen bis Aufgaben-Generator</span>
+      <span><b>3 Niveaustufen</b> · Formulierungs- und Strukturhilfen</span>
+      <span><b>Multiperspektivisch</b> · sechs Positionen im Vergleich</span>
+    </div>
+  </div>
+</section>
+
+<nav class="dossier-nav" id="dossierNav">
+  <button data-mod="m1" class="active"><span class="n">01</span>Grundlagen</button>
+  <button data-mod="m2"><span class="n">02</span>Aktuelle Lage</button>
+  <button data-mod="m3"><span class="n">03</span>Perspektiven</button>
+  <button data-mod="m4"><span class="n">04</span>Methoden</button>
+  <button data-mod="m5"><span class="n">05</span>Schreibwerkstatt</button>
+  <button data-mod="m6"><span class="n">06</span>Aufgaben-Generator</button>
+</nav>
+
+<main id="mainContent">
+
+<!-- ===================== MODULE 1 ===================== -->
+<section class="module active" id="m1">
+  <div class="module-head">
+    <span class="eyebrow">Modul 01</span>
+    <h2>Grundlagen — das begriffliche Fundament</h2>
+    <p>Erarbeiten Sie sich zunächst das institutionelle und begriffliche Grundgerüst. Dieses Wissen ist die Voraussetzung dafür, aktuelle Ereignisse (Modul 02) korrekt einzuordnen, statt sie nur nachzuerzählen. Unterscheiden Sie bewusst: <b>Was ist dauerhaft angelegte Struktur, was ist tagesaktuelles Geschehen?</b></p>
+  </div>
+  <div class="panel">
+    <h3>Glossar &amp; Institutionenkunde</h3>
+    <p class="hint">Klicken Sie einen Begriff an. Bearbeiten Sie zunächst alle mit <span class="acc-tag-demo">PFLICHT</span> markierten Begriffe eigenständig, bevor Sie mit Modul 02 fortfahren.</p>
+    <div class="acc-list" id="glossarList"></div>
+  </div>
+  <div class="panel">
+    <h3>Arbeitsauftrag: Grundlagen sichern</h3>
+    <p>Erstellen Sie sich — nach eigener Wahl handschriftlich oder digital — eine strukturierte Übersicht, die folgende Elemente in einem sinnvollen Verhältnis zueinander darstellt: GASP, GSVP, PESCO, Europäischer Verteidigungsfonds, Strategischer Kompass sowie das Verhältnis von EU und NATO. Wählen Sie eine geeignete Darstellungsform (z. B. Schaubild, Mindmap, Tabelle) und begründen Sie in zwei bis drei Sätzen, warum diese Form für den Sachverhalt geeignet ist.</p>
+    <div class="ki-box">
+      <span class="eyebrow">KI sinnvoll nutzen</span>
+      <ul>
+        <li>Lassen Sie sich von der KI <b>nicht</b> die fertige Übersicht erstellen — nutzen Sie sie stattdessen, um Ihre eigene Übersicht auf Vollständigkeit und Kohärenz prüfen zu lassen.</li>
+        <li>Fragen Sie gezielt nach, wenn ein Begriff unklar bleibt, z. B.: „Erkläre mir den Unterschied zwischen GASP und GSVP an einem Alltagsbeispiel.“</li>
+        <li>Bitten Sie die KI, Ihnen drei Verständnisfragen zu Ihrer eigenen Übersicht zu stellen, statt sich Antworten geben zu lassen.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MODULE 2 ===================== -->
+<section class="module" id="m2">
+  <div class="module-head">
+    <span class="eyebrow">Modul 02</span>
+    <h2>Aktuelle Lage — Zeitleiste 2022–2026</h2>
+    <p>Die folgende Zeitleiste bildet zentrale Etappen der jüngeren europäischen Sicherheits- und Verteidigungspolitik ab. Recherchieren Sie zu mindestens drei Etappen eigenständig weiter — nutzen Sie dafür die verlinkten Originalquellen sowie die kuratierte Medienübersicht unten.</p>
+  </div>
+  <div class="panel">
+    <h3>Zeitleiste</h3>
+    <div class="timeline" id="timelineList"></div>
+  </div>
+  <div class="panel">
+    <h3>Kuratierte Quellen &amp; Medien</h3>
+    <p class="hint">Bewerten Sie beim Rechercheauftrag unten jede Quelle nach Aktualität, Standpunkt und Verlässlichkeit — auch öffentlich-rechtliche und private Medien vertreten redaktionelle Perspektiven.</p>
+    <div class="grid-3" id="mediaGrid"></div>
+  </div>
+  <div class="panel">
+    <h3>Rechercheauftrag</h3>
+    <p>Wählen Sie <b>ein</b> aktuelles Ereignis aus der Zeitleiste oder ein davon unabhängiges, tagesaktuelles Ereignis der europäischen Sicherheitspolitik der letzten vier Wochen. Recherchieren Sie dieses Ereignis anhand von mindestens zwei unterschiedlichen Quellentypen (z. B. ein öffentlich-rechtliches Format und eine überregionale Tageszeitung). Beschreiben Sie den Sachverhalt sachlich (Operator: <i>Beschreibung</i>) und erläutern Sie anschließend, welche Rolle dieses Ereignis im größeren Zusammenhang der europäischen Verteidigungsbereitschaft einnimmt.</p>
+    <div class="ki-box">
+      <span class="eyebrow">KI sinnvoll nutzen</span>
+      <ul>
+        <li>Nutzen Sie die KI, um sich Fachbegriffe aus den Artikeln erläutern zu lassen — nicht, um sich den Artikel zusammenfassen zu lassen, ohne ihn selbst gelesen zu haben.</li>
+        <li>Lassen Sie sich anhand Ihrer eigenen Beschreibung eine Rückfrage stellen, die prüft, ob eine wertende Formulierung eingeflossen ist (Operator „Beschreibung“ verlangt Sachlichkeit).</li>
+        <li>Prüfen Sie KI-generierte Aussagen zu tagesaktuellen Ereignissen stets gegen die Originalquelle — Sprachmodelle können veraltet oder ungenau sein.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MODULE 3 ===================== -->
+<section class="module" id="m3">
+  <div class="module-head">
+    <span class="eyebrow">Modul 03</span>
+    <h2>Perspektiven-Werkstatt — eine Frage, sechs Blickwinkel</h2>
+    <p>Sicherheitspolitik wird nicht einstimmig verhandelt. Vergleichen Sie die folgenden Positionen zur Frage <i>„Wie viel gemeinsame europäische Verteidigung brauchen und wollen wir?“</i> und arbeiten Sie Konfliktlinien heraus.</p>
+  </div>
+  <div class="panel">
+    <h3>Positionen im Vergleich</h3>
+    <div class="grid-3" id="perspGrid"></div>
+  </div>
+  <div class="panel">
+    <h3>Arbeitsauftrag: Gegenüberstellung</h3>
+    <p>Wählen Sie zwei der genannten Positionen aus, die Ihnen besonders gegensätzlich erscheinen. Stellen Sie diese beiden Positionen anhand selbst gewählter, nachvollziehbarer Kriterien (z. B. Grad der Integration, sicherheitspolitisches Grundverständnis, Rolle der NATO) systematisch gegenüber (Operator: <i>Gegenüberstellung</i>). Nutzen Sie hierfür gern eine tabellarische Struktur.</p>
+    <div class="ki-box">
+      <span class="eyebrow">KI sinnvoll nutzen</span>
+      <ul>
+        <li>Lassen Sie sich von der KI eine <b>siebte</b>, in dieser Übersicht nicht enthaltene Position skizzieren (z. B. die einer neutralen Kleinstaats-Öffentlichkeit) und prüfen Sie diese kritisch gegen Ihr eigenes Vorwissen.</li>
+        <li>Bitten Sie die KI, Gegenargumente zu Ihrer vorläufigen Kriterienauswahl zu formulieren, um blinde Flecken zu erkennen.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MODULE 4 ===================== -->
+<section class="module" id="m4">
+  <div class="module-head">
+    <span class="eyebrow">Modul 04</span>
+    <h2>Methoden-Werkstatt — vielfältig arbeiten, Kompetenzen schulen</h2>
+    <p>Jede Methode trainiert unterschiedliche Kompetenzen. Bearbeiten Sie im Kurs- oder Partnerkontext mindestens zwei der folgenden Methoden.</p>
+  </div>
+  <div class="grid-2" id="methodsGrid"></div>
+</section>
+
+<!-- ===================== MODULE 5 ===================== -->
+<section class="module" id="m5">
+  <div class="module-head">
+    <span class="eyebrow">Modul 05</span>
+    <h2>Schreibwerkstatt — differenziert formulieren</h2>
+    <p>Wählen Sie einen Operator, um dessen Definition sowie gestufte Hilfestellungen zu Aufbau und sprachlichem Ausdruck einzusehen. Die Stufen sind <b>keine</b> Schwierigkeitsgrade der Aufgabe, sondern unterschiedliche Grade an Unterstützung — wählen Sie die Stufe, die Sie gerade benötigen.</p>
+  </div>
+  <div class="panel">
+    <h3>Operator wählen</h3>
+    <div id="operatorChips"></div>
+  </div>
+  <div class="panel" id="operatorDetail"></div>
+</section>
+
+<!-- ===================== MODULE 6 ===================== -->
+<section class="module" id="m6">
+  <div class="module-head">
+    <span class="eyebrow">Modul 06</span>
+    <h2>Aufgaben-Generator — üben Sie sich selbst</h2>
+    <p>Stellen Sie sich in drei Schritten eine eigene Übungsaufgabe zusammen: Thema, Quellen, Operator. Sie erhalten anschließend eine konkrete Aufgabenstellung sowie — auf Wunsch — gestufte Hilfestellung und einen Musterlösungsansatz.</p>
+  </div>
+  <div class="panel">
+    <div class="wizard-progress"><span id="wp1"></span><span id="wp2"></span><span id="wp3"></span></div>
+
+    <div class="wizard-step active" id="step1">
+      <h3>Schritt 1 — Thema wählen</h3>
+      <div id="topicChips"></div>
+      <div class="btn-row"><button class="btn" id="toStep2" disabled>Weiter zu Schritt 2</button></div>
+    </div>
+
+    <div class="wizard-step" id="step2">
+      <h3>Schritt 2 — Quellen wählen</h3>
+      <p class="hint">Wählen Sie ein bis drei Quellen aus, die zu Ihrem Thema passen.</p>
+      <div id="sourceChips"></div>
+      <div class="btn-row">
+        <button class="btn ghost" id="backStep1">Zurück</button>
+        <button class="btn" id="toStep3" disabled>Weiter zu Schritt 3</button>
+      </div>
+    </div>
+
+    <div class="wizard-step" id="step3">
+      <h3>Schritt 3 — Operator wählen</h3>
+      <div id="opChips"></div>
+      <div class="btn-row">
+        <button class="btn ghost" id="backStep2">Zurück</button>
+        <button class="btn brick" id="generateBtn" disabled>Aufgabe erzeugen</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="resultPanel" style="display:none;"></div>
+</section>
+
+</main>
+
+<footer>
+  <span>Europas Sicherheit im Umbruch — Lernplattform für Q2b (WiPo Sc)</span>
+  <span>Alle externen Links öffnen in neuem Tab · Quellen sorgfältig, aber ohne Gewähr auf Aktualität kuratiert</span>
+</footer>
+
+<script>
+/* ===================== DATA: GLOSSAR ===================== */
+const GLOSSAR = [
+  {term:"GASP — Gemeinsame Außen- und Sicherheitspolitik", tag:"PFLICHT",
+   def:"Der übergeordnete Rahmen (Art. 21–46 EUV), in dem die EU-Mitgliedstaaten ihre Außenpolitik koordinieren. Entscheidungen erfolgen grundsätzlich einstimmig im Rat — jeder Mitgliedstaat behält faktisch ein Vetorecht. Die GASP umfasst weit mehr als Militärisches, z. B. Sanktionspolitik und diplomatische Initiativen."},
+  {term:"GSVP — Gemeinsame Sicherheits- und Verteidigungspolitik", tag:"PFLICHT",
+   def:"Teilbereich der GASP, der sich konkret mit zivilen und militärischen Missionen sowie dem Aufbau von Fähigkeiten befasst. Die EU verfügt über keine eigene, stehende Armee — sie ist auf Mittel angewiesen, die Mitgliedstaaten freiwillig bereitstellen. Rechtsgrundlage sind insbesondere Art. 42–46 EUV."},
+  {term:"Petersberg-Aufgaben", tag:"VERTIEFUNG",
+   def:"1992 formulierter, später in die EU-Verträge übernommener Aufgabenkatalog für GSVP-Einsätze: humanitäre Aufgaben, Rettungseinsätze, friedenserhaltende Aufgaben sowie Kampfeinsätze bei der Krisenbewältigung einschließlich friedensschaffender Maßnahmen."},
+  {term:"PESCO — Ständige Strukturierte Zusammenarbeit", tag:"PFLICHT",
+   def:"Seit 2017 bestehender Rahmen, in dem derzeit 26 Mitgliedstaaten (alle außer Malta) sich zu gemeinsamen Verteidigungsprojekten verpflichten — etwa gemeinsame Beschaffung, Ausbildung oder Fähigkeitsentwicklung. PESCO ist freiwillig, aber mit rechtlich bindenden Selbstverpflichtungen für Teilnehmerstaaten verbunden."},
+  {term:"Europäischer Verteidigungsfonds (EVF/EDF)", tag:"PFLICHT",
+   def:"EU-Fonds zur Förderung grenzüberschreitender Kooperation bei Forschung und Entwicklung im Verteidigungsbereich. Für den Zeitraum 2021–2027 stehen rund 8 Mrd. Euro zur Verfügung. Ziel ist unter anderem, Doppelstrukturen in der europäischen Rüstungsindustrie abzubauen."},
+  {term:"Strategischer Kompass (2022)", tag:"PFLICHT",
+   def:"Im März 2022 — kurz nach Beginn des russischen Angriffskriegs — beschlossenes Leitliniendokument mit Zielhorizont 2030. Gliedert sich in vier Handlungsfelder: Handeln (schnellere Reaktionsfähigkeit), Investieren (in Fähigkeiten), Partnern (u. a. mit NATO) und Sichern (Resilienz gegen hybride Bedrohungen)."},
+  {term:"Beistandsklausel Art. 42(7) EUV vs. NATO-Art. 5", tag:"PFLICHT",
+   def:"Beide Klauseln verpflichten zur gegenseitigen Unterstützung im Angriffsfall — unterscheiden sich aber im Charakter: Art. 42(7) EUV spricht von 'aller in ihrer Macht stehenden Hilfe und Unterstützung' ohne feste militärische Beistandsstruktur, während Art. 5 NATO-Vertrag in eine integrierte militärische Kommandostruktur eingebettet ist. 23 der 27 EU-Staaten sind zugleich NATO-Mitglieder — die Abgrenzung ist daher politisch wie rechtlich umstritten."},
+  {term:"Einstimmigkeitsprinzip", tag:"VERTIEFUNG",
+   def:"In der GASP/GSVP gilt grundsätzlich Einstimmigkeit im Rat — jeder Mitgliedstaat kann Entscheidungen blockieren. Dies gilt als zentrales Handlungshemmnis; Reformvorschläge (z. B. qualifizierte Mehrheit für bestimmte Fragen) sind seit Jahren umstritten, da sie nationale Souveränität berühren."},
+  {term:"Strategische Autonomie", tag:"PFLICHT",
+   def:"Umstrittenes Konzept, das beschreibt, inwieweit die EU unabhängig von externen Akteuren (v. a. den USA) handlungsfähig sein soll — etwa bei Rüstungsproduktion, Rohstoffversorgung oder militärischer Führungsfähigkeit. Befürworter sehen darin geopolitische Notwendigkeit, Kritiker eine Belastung der transatlantischen Partnerschaft."},
+  {term:"Weißbuch zur europäischen Verteidigungsbereitschaft 2030", tag:"PFLICHT",
+   def:"Am 19. März 2025 von Kommission und Hoher Vertreterin vorgelegtes Strategiedokument. Markiert den Übergang von der Formulierung einzelner Strategien hin zu konkreter Umsetzung, u. a. mit vier 'Flaggschiff-Projekten': Europäischer Luftverteidigungsschild, Drohnenabwehrinitiative, Schutz der östlichen Flanke, Aufbau eines Weltraumschutzsystems."},
+  {term:"SAFE / ReArm Europe", tag:"PFLICHT",
+   def:"Im Rahmen von 'ReArm Europe' hat die Kommission das Instrument SAFE (Sicherheitsmaßnahmen für Europa) vorgeschlagen: EU-Kredite von bis zu 150 Mrd. Euro, die Mitgliedstaaten für gemeinsame Rüstungsbeschaffung nutzen können. Ergänzend wurde Mitgliedstaaten erlaubt, eine nationale Ausweichklausel des Stabilitäts- und Wachstumspakts zu aktivieren, um Verteidigungsausgaben leichter zu erhöhen (Stand Februar 2026: 18 Staaten)."},
+  {term:"Europäische Friedensfazilität (EFF)", tag:"VERTIEFUNG",
+   def:"Außerbudgetäres Finanzierungsinstrument der EU, über das u. a. Waffenlieferungen und militärische Unterstützung für Drittstaaten (prominent: die Ukraine) finanziert werden — ein Novum, da EU-Haushaltsmittel klassisch nicht für Militärisches genutzt werden durften."},
+  {term:"Militärische Mobilität", tag:"VERTIEFUNG",
+   def:"Initiative zur Erleichterung grenzüberschreitender Truppen- und Materialverlegungen innerhalb der EU (Infrastruktur, Bürokratieabbau, Genehmigungsverfahren). Im Juni 2026 legte der Rat seine Verhandlungsposition für ein entsprechendes Regelwerk mit dem Europäischen Parlament fest."},
+];
+
+/* ===================== DATA: ZEITLEISTE ===================== */
+const TIMELINE = [
+  {date:"24. Februar 2022", title:"Beginn des russischen Angriffskriegs gegen die Ukraine",
+   text:"Der großangelegte Angriff Russlands markiert einen Bruch mit der europäischen Sicherheitsordnung der Nachkriegszeit und löst in mehreren EU-Staaten eine grundlegende Neuausrichtung der Sicherheitspolitik aus (in Deutschland als 'Zeitenwende' bezeichnet).",
+   src:{name:"Europäisches Parlament — Kurzdarstellung GSVP", url:"https://www.europarl.europa.eu/factsheets/de/sheet/159/gemeinsame-sicherheits-und-verteidigungspolitik"}},
+  {date:"21. März 2022", title:"Strategischer Kompass beschlossen",
+   text:"Der Rat verabschiedet den Strategischen Kompass als gemeinsame Leitlinie für Sicherheit und Verteidigung bis 2030 — ausdrücklich als Lehre aus dem russischen Angriffskrieg formuliert.",
+   src:{name:"Bundestag — Zukunft der Sicherheits- und Verteidigungspolitik der EU", url:"https://www.bundestag.de/resource/blob/1098646/zukunft-sicherheits-verteidigungspolitik-eu.pdf"}},
+  {date:"Mai 2023", title:"Civilian CSDP Compact 2023–2027",
+   text:"Neuer EU-Pakt zur Stärkung der zivilen GSVP mit ambitionierteren Zielen, u. a. höherer Frauenanteil bei Missionen und raschere Entsendung von Expertinnen und Experten.",
+   src:{name:"BMEIA Österreich — GSVP", url:"https://www.bmeia.gv.at/themen/sicherheitspolitik/gemeinsame-sicherheits-und-verteidigungspolitik-der-eu-gsvp"}},
+  {date:"19. März 2025", title:"Weißbuch zur europäischen Verteidigungsbereitschaft 2030",
+   text:"Kommission und Hohe Vertreterin legen ein Strategiedokument vor, das vier Flaggschiff-Projekte definiert und den Fokus von der Formulierung neuer Strategien auf deren konkrete Umsetzung verlagert.",
+   src:{name:"Parlament Österreich — Jahresvorschau 2026 BMLV", url:"https://www.parlament.gv.at/dokument/BR/III-BR/905/imfname_1735838.pdf"}},
+  {date:"Juni 2025", title:"Vorschlag für einen 'Verteidigungsomnibus'",
+   text:"Die Kommission schlägt vor, Genehmigungsverfahren für Verteidigungsprojekte zu beschleunigen (max. 60 Tage) und Verwaltungsaufwand rund um den Europäischen Verteidigungsfonds abzubauen.",
+   src:{name:"Bundestag — Zukunft der Sicherheits- und Verteidigungspolitik der EU", url:"https://www.bundestag.de/resource/blob/1098646/zukunft-sicherheits-verteidigungspolitik-eu.pdf"}},
+  {date:"November 2025", title:"Paket zur militärischen Mobilität vorgestellt",
+   text:"Kommission und Hohe Vertreterin präsentieren Vorschläge, um die Bewegung von Truppen und militärischem Gerät innerhalb der EU zu erleichtern.",
+   src:{name:"Rat der EU — Verteidigungsbereitschaft", url:"https://www.consilium.europa.eu/de/policies/european-defence-readiness/"}},
+  {date:"Februar 2026", title:"Nationale Ausweichklausel für 18 Mitgliedstaaten aktiviert",
+   text:"Im Rahmen von SAFE/ReArm Europe erlaubt der Rat 18 Mitgliedstaaten zusätzliche Haushaltsflexibilität für Verteidigungsausgaben außerhalb der regulären Defizitregeln (bis 1,5 % des BIP jährlich, befristet bis 2028).",
+   src:{name:"Rat der EU — Verteidigungsbereitschaft", url:"https://www.consilium.europa.eu/de/policies/european-defence-readiness/"}},
+  {date:"10. Juni 2026", title:"Vorläufige Einigung zum Omnibus-Paket Verteidigungsbereitschaft",
+   text:"Rat und Europäisches Parlament einigen sich vorläufig auf ein Maßnahmenpaket zur Vereinfachung des Rechts- und Verwaltungsrahmens im Verteidigungssektor.",
+   src:{name:"Rat der EU — Verteidigungsbereitschaft", url:"https://www.consilium.europa.eu/de/policies/european-defence-readiness/"}},
+  {date:"17. Juni 2026", title:"Rat legt Verhandlungsposition zur militärischen Mobilität fest",
+   text:"Der Rat billigt sein Mandat für die Verhandlungen mit dem Europäischen Parlament über die Verordnung zur militärischen Mobilität.",
+   src:{name:"Rat der EU — Pressemitteilung", url:"https://www.consilium.europa.eu/de/policies/european-defence-readiness/"}},
+  {date:"18.–19. Juni 2026", title:"Tagung des Europäischen Rates",
+   text:"Die Staats- und Regierungschefs beraten unter anderem über den Stand der Verteidigungsbereitschaft und weitere Umsetzungsschritte.",
+   src:{name:"Rat der EU — Sicherheit und Verteidigung", url:"https://www.consilium.europa.eu/de/topics/security-and-defence/"}},
+];
+
+/* ===================== DATA: MEDIEN ===================== */
+const MEDIA = [
+  {title:"ARD- &amp; ZDF-Mediathek", desc:"Öffentlich-rechtliche Dokumentationen und Nachrichtenformate.",
+   links:[
+     {name:"ARD Mediathek — Tagesschau", url:"https://www.ardmediathek.de/tagesschau"},
+     {name:"ZDF — heute / auslandsjournal", url:"https://www.zdf.de/nachrichten"},
+   ]},
+  {title:"YouTube-Kanäle", desc:"Erklärformate und Auslandsberichterstattung.",
+   links:[
+     {name:"Deutsche Welle (DW Deutsch)", url:"https://www.youtube.com/@dwdeutsch"},
+     {name:"Bundeszentrale für politische Bildung", url:"https://www.youtube.com/@bpb_de"},
+   ]},
+  {title:"Überregionale Tageszeitungen", desc:"Nachrichten, Analyse und Kommentar — Standpunkte vergleichen!",
+   links:[
+     {name:"FAZ.net", url:"https://www.faz.net"},
+     {name:"Süddeutsche Zeitung", url:"https://www.sueddeutsche.de"},
+     {name:"Die Zeit", url:"https://www.zeit.de"},
+   ]},
+  {title:"EU-Originalquellen", desc:"Primärquellen der europäischen Institutionen.",
+   links:[
+     {name:"Rat der EU — Verteidigungsbereitschaft", url:"https://www.consilium.europa.eu/de/policies/european-defence-readiness/"},
+     {name:"Europäisches Parlament — Kurzdarstellung GSVP", url:"https://www.europarl.europa.eu/factsheets/de/sheet/159/gemeinsame-sicherheits-und-verteidigungspolitik"},
+   ]},
+  {title:"Internationale Organisationen", desc:"Perspektive des Bündnisses und der Vereinten Nationen.",
+   links:[
+     {name:"NATO — offizielle Website (deutsch)", url:"https://www.nato.int/cps/de/natohq/index.htm"},
+   ]},
+  {title:"Wissenschaft &amp; politische Bildung", desc:"Analysen von Thinktanks und Bildungsinstitutionen.",
+   links:[
+     {name:"Bundeszentrale für politische Bildung (bpb.de)", url:"https://www.bpb.de"},
+     {name:"Stiftung Wissenschaft und Politik (SWP)", url:"https://www.swp-berlin.org"},
+   ]},
+];
+
+/* ===================== DATA: PERSPEKTIVEN ===================== */
+const PERSPEKTIVEN = [
+  {who:"EU-Kommission", stance:"Vertiefte Integration",
+   text:"Befürwortet gemeinsame Beschaffung, eine gestärkte europäische Verteidigungsindustrie und neue Finanzinstrumente wie SAFE. Argumentiert mit Effizienzgewinnen durch Bündelung nationaler Kapazitäten und dem Ziel, Abhängigkeiten von Drittstaaten zu reduzieren."},
+  {who:"Bundesregierung (Deutschland)", stance:"Zeitenwende im NATO-Rahmen",
+   text:"Betont eine deutliche Erhöhung der Verteidigungsausgaben bei gleichzeitig klarer Verankerung in der NATO. Innenpolitisch umstritten ist insbesondere die Frage einer Rückkehr zu verpflichtenden Wehrdienstmodellen."},
+  {who:"Frankreich", stance:"Strategische Autonomie &amp; nukleare Frage",
+   text:"Vertritt traditionell die stärkste Betonung europäischer Eigenständigkeit gegenüber den USA. Die Debatte um eine mögliche 'Europäisierung' der französischen nuklearen Abschreckung (Force de frappe) bleibt hoch sensibel und ist innerhalb der EU umstritten."},
+  {who:"Polen &amp; baltische Staaten", stance:"Ostflanke zuerst",
+   text:"Weisen die höchste Bedrohungswahrnehmung gegenüber Russland auf und erhöhen ihre Verteidigungsausgaben — gemessen am BIP — am stärksten. Priorisieren nationale und NATO-Abschreckung an der Ostflanke gegenüber langfristigen EU-Integrationsprojekten."},
+  {who:"NATO / USA", stance:"Lastenteilung einfordern",
+   text:"Die strategische Neuausrichtung der USA — u. a. mit stärkerem Fokus auf den indopazifischen Raum — geht mit der wachsenden Erwartung einher, dass Europa mehr Eigenverantwortung für seine Sicherheit übernimmt. Zugleich bleibt die NATO-Integration aus US-Sicht der zentrale sicherheitspolitische Rahmen."},
+  {who:"Kritische / friedenspolitische Stimmen", stance:"Vorrang ziviler Prävention",
+   text:"Warnen vor einer einseitigen Aufrüstungslogik, verweisen auf mögliche Zielkonflikte mit Sozial- und Klimahaushalten sowie auf Eskalationsrisiken. Fordern eine Stärkung ziviler Konfliktprävention und Rüstungskontrolle als gleichrangige Bausteine von Sicherheitspolitik."},
+];
+
+/* ===================== DATA: METHODEN ===================== */
+const ROLLEN = [
+  {role:"Verteidigungsministerin eines EU-Mitgliedstaats", pos:"Vertritt nationale Interessen, wirbt zugleich für mehr europäische Kooperation, wo sie Vorteile für das eigene Land bringt."},
+  {role:"Vertreter der NATO", pos:"Fordert verlässliche Lastenteilung und warnt vor Doppelstrukturen, die die Bündnisfähigkeit schwächen könnten."},
+  {role:"Friedensforscherin", pos:"Hinterfragt die Aufrüstungslogik, plädiert für zivile Prävention und Rüstungskontrolle."},
+  {role:"Vertreter der Rüstungsindustrie", pos:"Betont Standortvorteile, Arbeitsplätze und die Notwendigkeit planbarer, langfristiger Beschaffungsprogramme."},
+  {role:"Bürgerin / Steuerzahler", pos:"Fragt kritisch nach der Finanzierbarkeit und dem Verhältnis zu Sozialausgaben und Bildungsinvestitionen."},
+  {role:"Moderation", pos:"Strukturiert die Debatte, sorgt für Redeanteile und spitzt Kontroversen zu, ohne selbst Position zu beziehen."},
+];
+
+const METHODEN = [
+  {title:"Talkshow-Rollenspiel", comp:"Perspektivübernahme · Rhetorik · Argumentation",
+   desc:"Sechs Rollen, eine strittige Frage: 'Braucht die EU eine gemeinsame Armee?'",
+   task:"Übernehmen Sie eine der unten stehenden Rollen. Bereiten Sie sich anhand von Modul 1 und 3 auf mindestens drei Argumente aus Sicht Ihrer Rolle vor. Führen Sie anschließend eine 20-minütige Talkshow-Diskussion, moderiert von einer Mitschülerin oder einem Mitschüler.",
+   roles:true},
+  {title:"Pro-Contra-Debatte", comp:"Argumentationskompetenz · strukturiertes Diskutieren",
+   desc:"These: 'Die EU sollte eine gemeinsame europäische Armee aufbauen.'",
+   task:"Bilden Sie zwei Gruppen (Pro / Contra). Sammeln Sie in 10 Minuten Vorbereitungszeit jeweils die drei stärksten Argumente Ihrer Seite. Tragen Sie diese im Wechsel vor (Operator: Erörterung als Vorbereitung geeignet) und formulieren Sie am Ende gemeinsam ein vorläufiges Kursfazit."},
+  {title:"Fishbowl-Diskussion", comp:"Zuhören · Diskursfähigkeit · Beobachtung",
+   desc:"Innerer Stuhlkreis diskutiert, äußerer Kreis beobachtet und dokumentiert Argumentationsmuster.",
+   task:"Bilden Sie einen inneren Kreis (4–5 Diskutierende) und einen äußeren Beobachtungskreis. Diskutieren Sie im inneren Kreis die Frage nach dem Verhältnis von EU und NATO. Notieren Sie im äußeren Kreis, welche Argumenttypen (sachlich, wertend, spekulativ) verwendet werden, und werten Sie dies anschließend gemeinsam aus."},
+  {title:"Zeitungsanalyse — Kommentarvergleich", comp:"Medienkompetenz · Quellenkritik",
+   desc:"Vergleich redaktioneller Kommentare zu einem aktuellen Ereignis.",
+   task:"Suchen Sie zu einem aktuellen sicherheitspolitischen Ereignis zwei Kommentare unterschiedlicher Tageszeitungen. Arbeiten Sie die jeweilige Position, die verwendeten Argumente sowie sprachliche Wertungsmittel heraus und stellen Sie beide Kommentare einander gegenüber (Operator: Gegenüberstellung)."},
+  {title:"Karikaturanalyse", comp:"Bildanalyse · Symbolinterpretation",
+   desc:"Politische Karikaturen zur europäischen Verteidigungspolitik.",
+   task:"Recherchieren Sie eine aktuelle politische Karikatur zum Thema europäische Verteidigungspolitik. Beschreiben Sie zunächst sachlich die dargestellten Bildelemente (Operator: Beschreibung), deuten Sie anschließend Symbole und Übertreibungen und ordnen Sie die vertretene Position ein."},
+  {title:"Statistik-Auswertung", comp:"Methodenkompetenz · Datenanalyse",
+   desc:"Verteidigungsausgaben im europäischen Vergleich (z. B. SIPRI-Daten).",
+   task:"Recherchieren Sie aktuelle Daten zu Verteidigungsausgaben (Anteil am BIP) mehrerer EU-Mitgliedstaaten. Beschreiben Sie die Verteilung sachlich und erläutern Sie anschließend mögliche Ursachen für auffällige Unterschiede zwischen den Staaten."},
+];
+
+/* ===================== DATA: OPERATOREN ===================== */
+const OPERATOREN = {
+  "Beschreibung": {
+    afb:"Anforderungsbereich I",
+    def:"Einen Sachverhalt, Prozess oder eine Struktur sachlich, vollständig und in nachvollziehbarer Reihenfolge wiedergeben — ohne eigene Wertung.",
+    struktur:{
+      1:["Einleitungssatz: Was wird beschrieben, in welchem Kontext?","Chronologische oder logische Abfolge der Fakten","Ggf. Einordnung in einen größeren Zusammenhang — aber ohne Werturteil","Kein Fazit und keine Wertung am Ende"],
+      2:["Leitfrage: Was genau ist der Gegenstand meiner Beschreibung?","Leitfrage: In welcher Reihenfolge stelle ich die Informationen dar?","Leitfrage: Habe ich alle wertenden Adjektive vermieden?"],
+      3:["Checkliste: Vollständigkeit","Checkliste: sachliche, nachvollziehbare Reihenfolge","Checkliste: keine Wertung eingeflossen","Checkliste: präzise Fachbegriffe verwendet"],
+    },
+    ausdruck:{
+      1:["Satzanfänge: „Zunächst …“, „Im Anschluss daran …“, „Daraufhin …“, „Abschließend lässt sich festhalten, dass …“","Tipp: Präsens für Strukturen/Zustände, Präteritum für historische Abläufe"],
+      2:["Verwenden Sie neutrale Verben (zeigen, umfassen, sich gliedern in, bestehen aus).","Vermeiden Sie wertende Adjektive (dramatisch, besorgniserregend, positiv)."],
+      3:["Kurzhinweis: Präzision vor Stil — konsequente Fachterminologie nutzen."],
+    }
+  },
+  "Erläuterung": {
+    afb:"Anforderungsbereich II",
+    def:"Einen Sachverhalt nachvollziehbar machen, indem Zusammenhänge, Ursachen, Wirkungen oder Beispiele aufgezeigt werden.",
+    struktur:{
+      1:["Kernaussage/These nennen, die erklärt werden soll","Das 'Warum' bzw. 'Wie' erklären (Ursache-Wirkung oder Funktionsweise)","Mindestens ein konkretes Beispiel anführen","Rückbezug auf die Ausgangsfrage"],
+      2:["Leitfrage: Welcher Zusammenhang soll erklärt werden?","Leitfrage: Welches Beispiel veranschaulicht ihn am treffendsten?","Leitfrage: Wird der rote Faden für Lesende erkennbar?"],
+      3:["Checkliste: Kausalität klar benannt","Checkliste: Beispiel treffend gewählt","Checkliste: Fachbegriffe erklärt, nicht nur vorausgesetzt"],
+    },
+    ausdruck:{
+      1:["„Dies lässt sich damit erklären, dass …“","„Ursächlich hierfür ist …“","„Ein Beispiel hierfür ist …“","„Daraus folgt, dass …“"],
+      2:["Nutzen Sie Kausalkonnektoren gezielt: weil, da, folglich, daher, dadurch."],
+      3:["Kurzhinweis: Erklärungstiefe vor Erklärungsbreite."],
+    }
+  },
+  "Gegenüberstellung": {
+    afb:"Anforderungsbereich II",
+    def:"Zwei oder mehr Sachverhalte bzw. Positionen anhand selbst gewählter, nachvollziehbarer Kriterien systematisch vergleichen; Gemeinsamkeiten und Unterschiede herausarbeiten.",
+    struktur:{
+      1:["Vergleichskriterien festlegen","Für jedes Kriterium beide/alle Positionen darstellen","Gemeinsamkeiten explizit benennen","Unterschiede explizit benennen","Ggf. tabellarische Struktur nutzen"],
+      2:["Leitfrage: Sind meine Kriterien auf alle Positionen gleichermaßen anwendbar?","Leitfrage: Vergleiche ich wirklich — oder beschreibe ich nur zwei Dinge nebeneinander?"],
+      3:["Checkliste: Kriterien explizit genannt","Checkliste: echter Vergleich statt bloßer Aneinanderreihung","Checkliste: ausgewogene Länge/Tiefe beider Seiten"],
+    },
+    ausdruck:{
+      1:["„Während Position A …, vertritt Position B …“","„Im Gegensatz dazu …“","„Beide Positionen stimmen darin überein, dass …“","„Ein zentraler Unterschied liegt in …“"],
+      2:["Adversativkonnektoren gezielt einsetzen: während, wohingegen, im Unterschied dazu.","Vergleichspartikel nutzen: ebenso, gleichermaßen, analog dazu."],
+      3:["Kurzhinweis: kriteriengeleitet vergleichen, nicht additiv beschreiben."],
+    }
+  },
+  "Erörterung": {
+    afb:"Anforderungsbereich III",
+    def:"Eine These oder Problemstellung unter Abwägung mehrerer Argumente differenziert diskutieren und zu einem begründeten Ergebnis kommen.",
+    struktur:{
+      1:["Einleitung mit klarer Problemfrage","Argumente (mit Beleg) für die These","Argumente (mit Beleg) gegen die These bzw. differenzierende Aspekte","Abwägung der Argumente gegeneinander","Begründetes Fazit, das aus der Abwägung folgt"],
+      2:["Leitfrage: Welche Argumente sind gewichtiger — und warum genau?","Leitfrage: Habe ich Gegenargumente ernsthaft geprüft, statt sie nur aufzuzählen?","Leitfrage: Ist mein Fazit aus der Abwägung ableitbar?"],
+      3:["Checkliste: Argumente belegt, nicht nur behauptet","Checkliste: Gegenposition fair dargestellt","Checkliste: Fazit schlüssig aus Abwägung, kein unbegründeter Meinungswechsel am Schluss"],
+    },
+    ausdruck:{
+      1:["„Dafür spricht, dass …“","„Dagegen lässt sich einwenden, dass …“","„Zwar …, jedoch …“","„In der Abwägung überwiegt …“","„Zusammenfassend lässt sich festhalten, dass …“"],
+      2:["Konzessivkonstruktionen (zwar … jedoch, obwohl, dennoch) signalisieren Abwägungsfähigkeit — gezielt im Hauptteil einsetzen."],
+      3:["Kurzhinweis: Die Abwägungslogik muss lesbar sein, nicht nur das Ergebnis."],
+    }
+  },
+  "Stellungnahme": {
+    afb:"Anforderungsbereich III",
+    def:"Eine eigene, begründete Position zu einem Sachverhalt beziehen — unter Rückgriff auf nachvollziehbare Kriterien, nicht als bloße Meinungsäußerung.",
+    struktur:{
+      1:["Sachverhalt kurz einordnen","Eigene Position klar benennen","Mindestens zwei Begründungen (mit Kriterien/Belegen)","Auseinandersetzung mit mindestens einem Gegenargument","Bekräftigung der eigenen Position"],
+      2:["Leitfrage: Ist meine Position von Anfang an erkennbar?","Leitfrage: Begründe ich sie mit Kriterien, nicht nur mit Gefühl?","Leitfrage: Setze ich mich mit mindestens einem Gegenargument auseinander?"],
+      3:["Checkliste: Position eindeutig formuliert","Checkliste: kriteriengestützt begründet","Checkliste: ein Gegenargument einbezogen","Checkliste: kein Widerspruch zwischen Anfang und Ende"],
+    },
+    ausdruck:{
+      1:["„Meines Erachtens …“","„Aus meiner Sicht überwiegt …“","„Dafür spricht insbesondere …“","„Auch wenn man einwenden könnte, dass …, halte ich dennoch daran fest, dass …“"],
+      2:["Modalisierungen nutzen (m. E., vermutlich, aus meiner Sicht), um Position sprachlich von Fakten abzugrenzen."],
+      3:["Kurzhinweis: klare Positionierung, aber differenziert — keine Pauschalurteile."],
+    }
+  },
+  "Bewertung": {
+    afb:"Anforderungsbereich III",
+    def:"Einen Sachverhalt anhand offengelegter Kriterien einschätzen und zu einem begründeten Urteil kommen — das Urteil selbst steht im Fokus.",
+    struktur:{
+      1:["Bewertungskriterien offenlegen","Sachverhalt an jedem Kriterium prüfen","Einzelurteile je Kriterium ableiten","Gesamturteil formulieren","Grenzen des eigenen Urteils benennen"],
+      2:["Leitfrage: Welche Maßstäbe lege ich an — und sind sie angemessen?","Leitfrage: Ist mein Urteil aus den Kriterien ableitbar oder nur behauptet?","Leitfrage: Erkenne ich Grenzen meines Urteils an?"],
+      3:["Checkliste: Kriterien transparent gemacht","Checkliste: Urteil kriteriengestützt, kein Zirkelschluss","Checkliste: Unsicherheiten/Grenzen benannt"],
+    },
+    ausdruck:{
+      1:["„Gemessen an …, lässt sich festhalten, dass …“","„Positiv hervorzuheben ist …“","„Kritisch zu sehen ist hingegen …“","„In der Gesamtschau überwiegt …“"],
+      2:["Bewertende Adjektive gezielt und kriterienbezogen einsetzen (nicht „gut“/„schlecht“, sondern z. B. „wirksam im Hinblick auf …“)."],
+      3:["Kurzhinweis: Das Urteil muss aus offengelegten Kriterien folgen, nicht vorausgesetzt werden."],
+    }
+  },
+};
+const OPERATOR_NAMEN = Object.keys(OPERATOREN);
+
+/* ===================== DATA: AUFGABEN-GENERATOR ===================== */
+const THEMEN = [
+  {id:"armee", label:"Gemeinsame europäische Armee?", kontext:"die Frage, ob die EU eine gemeinsame Armee aufbauen sollte"},
+  {id:"pesco", label:"PESCO und die Frage der Vertiefung", kontext:"Nutzen und Grenzen von PESCO für die europäische Verteidigungskooperation"},
+  {id:"wehrpflicht", label:"Rückkehr der Wehrpflicht in Deutschland?", kontext:"die Debatte um eine Rückkehr zu verpflichtenden Wehrdienstmodellen in Deutschland"},
+  {id:"natoeu", label:"NATO vs. EU: Doppelstruktur oder Arbeitsteilung?", kontext:"das Verhältnis von NATO und EU in der europäischen Sicherheitsarchitektur"},
+  {id:"safe", label:"SAFE &amp; ReArm Europe: Schulden für Sicherheit?", kontext:"die Finanzierung europäischer Aufrüstung über gemeinsame Kredite (SAFE)"},
+  {id:"nuklear", label:"Frankreichs nukleare Abschreckung für Europa?", kontext:"eine mögliche 'Europäisierung' der französischen nuklearen Abschreckung"},
+  {id:"neutralitaet", label:"Neutralität in Zeiten der Zeitenwende", kontext:"das Spannungsfeld zwischen staatlicher Neutralität und europäischer Verteidigungsintegration"},
+  {id:"zielkonflikt", label:"Rüstungsausgaben vs. Sozialstaat", kontext:"den möglichen Zielkonflikt zwischen steigenden Verteidigungsausgaben und Sozial-/Bildungshaushalten"},
+];
+
+const QUELLEN = [
+  {id:"ard", label:"ARD/ZDF-Mediathek", url:"https://www.ardmediathek.de/tagesschau"},
+  {id:"dw", label:"YouTube: Deutsche Welle", url:"https://www.youtube.com/@dwdeutsch"},
+  {id:"faz", label:"FAZ.net", url:"https://www.faz.net"},
+  {id:"zeit", label:"Die Zeit", url:"https://www.zeit.de"},
+  {id:"sz", label:"Süddeutsche Zeitung", url:"https://www.sueddeutsche.de"},
+  {id:"consilium", label:"Rat der EU (Originaldokumente)", url:"https://www.consilium.europa.eu/de/policies/european-defence-readiness/"},
+  {id:"ep", label:"Europäisches Parlament (Kurzdarstellung)", url:"https://www.europarl.europa.eu/factsheets/de/sheet/159/gemeinsame-sicherheits-und-verteidigungspolitik"},
+  {id:"swp", label:"SWP Berlin (Policy Papers)", url:"https://www.swp-berlin.org"},
+];
+
+const OP_TASK_PHRASE = {
+  "Beschreibung": t => `Beschreiben Sie ${t}. Gehen Sie dabei sachlich und in einer nachvollziehbaren Reihenfolge vor — verzichten Sie bewusst auf eine eigene Wertung.`,
+  "Erläuterung": t => `Erläutern Sie ${t}. Machen Sie dabei Zusammenhänge und Hintergründe nachvollziehbar und stützen Sie Ihre Erläuterung auf mindestens ein konkretes Beispiel.`,
+  "Gegenüberstellung": t => `Stellen Sie unterschiedliche Positionen zu ${t} einander gegenüber. Legen Sie eigene, nachvollziehbare Vergleichskriterien offen und arbeiten Sie Gemeinsamkeiten sowie Unterschiede heraus.`,
+  "Erörterung": t => `Erörtern Sie ${t}. Wägen Sie mindestens zwei gegensätzliche Argumentationslinien gegeneinander ab und kommen Sie zu einem begründeten Ergebnis.`,
+  "Stellungnahme": t => `Nehmen Sie begründet Stellung zu ${t}. Beziehen Sie dabei klar Position und setzen Sie sich mit mindestens einem Gegenargument auseinander.`,
+  "Bewertung": t => `Bewerten Sie ${t}. Legen Sie Ihre Bewertungskriterien offen und kommen Sie zu einem begründeten Gesamturteil.`,
+};
+
+/* ===================== KI-TIPPS (kontextabhängig) ===================== */
+const KI_GENERIC = [
+  "Nutzen Sie die KI zum Nachfragen bei unklaren Fachbegriffen — nicht, um sich den fertigen Text schreiben zu lassen.",
+  "Lassen Sie sich von der KI Gegenargumente zu Ihrer eigenen Position formulieren, um Ihre Argumentation zu stärken.",
+  "Bitten Sie die KI um Rückfragen zu Ihrem Text (statt um Korrekturen), um selbst auf Lücken zu stoßen.",
+  "Prüfen Sie KI-Aussagen zu aktuellen Ereignissen stets gegen eine Originalquelle.",
+];
+
+/* ===================== RENDER: MODUL 1 — GLOSSAR ===================== */
+function renderGlossar(){
+  const el = document.getElementById('glossarList');
+  el.innerHTML = GLOSSAR.map((g,i)=>`
+    <div class="acc-item" data-i="${i}">
+      <button class="acc-btn"><span>${g.term}</span><span class="tag">${g.tag}</span></button>
+      <div class="acc-body"><div class="acc-body-inner"><p>${g.def}</p></div></div>
+    </div>`).join('');
+  el.querySelectorAll('.acc-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=> btn.closest('.acc-item').classList.toggle('open'));
+  });
+}
+
+/* ===================== RENDER: MODUL 2 — ZEITLEISTE & MEDIEN ===================== */
+function renderTimeline(){
+  document.getElementById('timelineList').innerHTML = TIMELINE.map(t=>`
+    <div class="tl-item">
+      <div class="tl-date">${t.date}</div>
+      <div class="tl-title">${t.title}</div>
+      <div class="tl-text">${t.text}</div>
+      <div class="tl-src">Quelle: <a href="${t.src.url}" target="_blank" rel="noopener">${t.src.name}</a></div>
+    </div>`).join('');
+}
+function renderMedia(){
+  document.getElementById('mediaGrid').innerHTML = MEDIA.map(m=>`
+    <div class="method-card">
+      <h4>${m.title}</h4>
+      <p style="font-size:.88rem;">${m.desc}</p>
+      <ul class="src-list">${m.links.map(l=>`<li><a href="${l.url}" target="_blank" rel="noopener">${l.name} ↗</a></li>`).join('')}</ul>
+    </div>`).join('');
+}
+
+/* ===================== RENDER: MODUL 3 — PERSPEKTIVEN ===================== */
+function renderPersp(){
+  document.getElementById('perspGrid').innerHTML = PERSPEKTIVEN.map(p=>`
+    <div class="persp-card">
+      <span class="who">${p.who}</span>
+      <span class="stance">${p.stance}</span>
+      <p style="font-size:.92rem;">${p.text}</p>
+    </div>`).join('');
+}
+
+/* ===================== RENDER: MODUL 4 — METHODEN ===================== */
+function renderMethoden(){
+  document.getElementById('methodsGrid').innerHTML = METHODEN.map(m=>`
+    <div class="panel method-card">
+      <span class="comp">${m.comp}</span>
+      <h4>${m.title}</h4>
+      <p><i>${m.desc}</i></p>
+      <p>${m.task}</p>
+      ${m.roles ? `<div>${ROLLEN.map(r=>`<div class="role-card"><b>${r.role}:</b> ${r.pos}</div>`).join('')}</div>` : ''}
+    </div>`).join('');
+}
+
+/* ===================== RENDER: MODUL 5 — SCHREIBWERKSTATT ===================== */
+let currentOperator = null;
+function renderOperatorChips(){
+  const el = document.getElementById('operatorChips');
+  el.innerHTML = OPERATOR_NAMEN.map(name=>`<span class="chip" data-op="${name}">${name}<small>${OPERATOREN[name].afb}</small></span>`).join('');
+  el.querySelectorAll('.chip').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      el.querySelectorAll('.chip').forEach(c=>c.classList.remove('selected'));
+      chip.classList.add('selected');
+      currentOperator = chip.dataset.op;
+      renderOperatorDetail(currentOperator);
+    });
+  });
+}
+function levelListHTML(arr){ return `<ul>${arr.map(x=>`<li>${x}</li>`).join('')}</ul>`; }
+function renderOperatorDetail(name){
+  const o = OPERATOREN[name];
+  const det = document.getElementById('operatorDetail');
+  det.innerHTML = `
+    <h3>${name} <small style="font-family:var(--mono);font-size:.7rem;color:var(--brick-deep);">(${o.afb})</small></h3>
+    <p>${o.def}</p>
+    <div class="grid-2">
+      <div>
+        <h4>Aufbauhilfe (Struktur)</h4>
+        <div class="level-tabs" data-group="struktur">
+          <button class="active" data-lvl="1">Stufe 1 · viel Unterstützung</button>
+          <button data-lvl="2">Stufe 2 · Leitfragen</button>
+          <button data-lvl="3">Stufe 3 · Checkliste</button>
+        </div>
+        <div class="level-body active" data-group="struktur" data-lvl="1">${levelListHTML(o.struktur[1])}</div>
+        <div class="level-body" data-group="struktur" data-lvl="2">${levelListHTML(o.struktur[2])}</div>
+        <div class="level-body" data-group="struktur" data-lvl="3">${levelListHTML(o.struktur[3])}</div>
+      </div>
+      <div>
+        <h4>Formulierungshilfe (Ausdruck)</h4>
+        <div class="level-tabs" data-group="ausdruck">
+          <button class="active" data-lvl="1">Stufe 1 · viel Unterstützung</button>
+          <button data-lvl="2">Stufe 2 · Leitfragen</button>
+          <button data-lvl="3">Stufe 3 · Checkliste</button>
+        </div>
+        <div class="level-body active" data-group="ausdruck" data-lvl="1">${levelListHTML(o.ausdruck[1])}</div>
+        <div class="level-body" data-group="ausdruck" data-lvl="2">${levelListHTML(o.ausdruck[2])}</div>
+        <div class="level-body" data-group="ausdruck" data-lvl="3">${levelListHTML(o.ausdruck[3])}</div>
+      </div>
+    </div>
+    <div class="ki-box">
+      <span class="eyebrow">KI sinnvoll nutzen</span>
+      <ul>
+        <li>Schreiben Sie zuerst selbst einen Entwurf — nutzen Sie die KI erst danach, um gezielt Rückfragen zu Aufbau oder Wortwahl zu stellen.</li>
+        <li>Lassen Sie sich von der KI nicht Formulierungen vorschlagen, sondern erklären, <i>warum</i> ein Konnektor oder eine Satzstruktur an dieser Stelle sinnvoll ist.</li>
+        <li>Bitten Sie um ein Feedback anhand der Checkliste (Stufe 3) — statt um eine Umformulierung Ihres gesamten Textes.</li>
+      </ul>
+    </div>`;
+  det.querySelectorAll('.level-tabs').forEach(group=>{
+    group.querySelectorAll('button').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const g = group.dataset.group;
+        det.querySelectorAll(`.level-tabs[data-group="${g}"] button`).forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        det.querySelectorAll(`.level-body[data-group="${g}"]`).forEach(b=>b.classList.remove('active'));
+        det.querySelector(`.level-body[data-group="${g}"][data-lvl="${btn.dataset.lvl}"]`).classList.add('active');
+      });
+    });
+  });
+}
+
+/* ===================== MODUL 6 — AUFGABEN-GENERATOR ===================== */
+let genState = {topic:null, sources:[], op:null};
+
+function renderTopicChips(){
+  const el = document.getElementById('topicChips');
+  el.innerHTML = THEMEN.map(t=>`<span class="chip" data-id="${t.id}">${t.label}</span>`).join('');
+  el.querySelectorAll('.chip').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      el.querySelectorAll('.chip').forEach(c=>c.classList.remove('selected'));
+      chip.classList.add('selected');
+      genState.topic = THEMEN.find(t=>t.id===chip.dataset.id);
+      document.getElementById('toStep2').disabled = false;
+    });
+  });
+}
+function renderSourceChips(){
+  const el = document.getElementById('sourceChips');
+  el.innerHTML = QUELLEN.map(q=>`<span class="chip" data-id="${q.id}">${q.label}</span>`).join('');
+  el.querySelectorAll('.chip').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      const id = chip.dataset.id;
+      const idx = genState.sources.indexOf(id);
+      if(idx>-1){ genState.sources.splice(idx,1); chip.classList.remove('selected'); }
+      else if(genState.sources.length<3){ genState.sources.push(id); chip.classList.add('selected'); }
+      document.getElementById('toStep3').disabled = genState.sources.length===0;
+    });
+  });
+}
+function renderOpChips(){
+  const el = document.getElementById('opChips');
+  el.innerHTML = OPERATOR_NAMEN.map(name=>`<span class="chip" data-op="${name}">${name}<small>${OPERATOREN[name].afb}</small></span>`).join('');
+  el.querySelectorAll('.chip').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      el.querySelectorAll('.chip').forEach(c=>c.classList.remove('selected'));
+      chip.classList.add('selected');
+      genState.op = chip.dataset.op;
+      document.getElementById('generateBtn').disabled = false;
+    });
+  });
+}
+function goStep(n){
+  document.querySelectorAll('.wizard-step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('step'+n).classList.add('active');
+  ['wp1','wp2','wp3'].forEach((id,i)=> document.getElementById(id).classList.toggle('done', i < n));
+}
+function modelOutline(opName, topicLabel){
+  const generic = {
+    "Beschreibung":["Einleitungssatz zum Sachverhalt '"+topicLabel+"'","Sachliche Darstellung der wichtigsten Fakten in logischer Reihenfolge","Einordnung in den größeren institutionellen Zusammenhang","Kein Werturteil"],
+    "Erläuterung":["Kernaussage zu '"+topicLabel+"' benennen","Ursache-Wirkungs-Zusammenhang erklären","Konkretes, aktuelles Beispiel anführen","Rückbezug auf die Ausgangsfrage"],
+    "Gegenüberstellung":["Kriterien für den Vergleich zu '"+topicLabel+"' festlegen","Position 1 anhand der Kriterien darstellen","Position 2 anhand der Kriterien darstellen","Gemeinsamkeiten und Unterschiede explizit benennen"],
+    "Erörterung":["Problemfrage zu '"+topicLabel+"' einleitend zuspitzen","Mind. zwei Argumente dafür (mit Beleg)","Mind. zwei Argumente dagegen bzw. differenzierende Aspekte (mit Beleg)","Abwägung","Begründetes Fazit"],
+    "Stellungnahme":["Sachverhalt '"+topicLabel+"' knapp einordnen","Eigene Position klar benennen","Zwei kriteriengestützte Begründungen","Ein Gegenargument einbeziehen und einordnen","Position bekräftigen"],
+    "Bewertung":["Bewertungskriterien zu '"+topicLabel+"' offenlegen","Sachverhalt an jedem Kriterium prüfen","Einzelurteile ableiten","Begründetes Gesamturteil formulieren","Grenzen des eigenen Urteils benennen"],
+  };
+  return generic[opName];
+}
+function generateTask(){
+  const t = genState.topic, opName = genState.op;
+  const srcObjs = genState.sources.map(id=>QUELLEN.find(q=>q.id===id));
+  const taskText = OP_TASK_PHRASE[opName](t.kontext);
+  const panel = document.getElementById('resultPanel');
+  panel.style.display = 'block';
+  panel.innerHTML = `
+    <span class="op-tag">${opName} · ${OPERATOREN[opName].afb}</span>
+    <div class="task-text">${taskText}</div>
+    <p><b>Thema:</b> ${t.label}</p>
+    <p><b>Gewählte Quellen:</b></p>
+    <ul class="src-list">${srcObjs.map(s=>`<li><a href="${s.url}" target="_blank" rel="noopener">${s.label} ↗</a></li>`).join('')}</ul>
+
+    <div class="ki-box">
+      <span class="eyebrow">KI sinnvoll nutzen</span>
+      <ul>${shuffleKI().map(k=>`<li>${k}</li>`).join('')}</ul>
+    </div>
+
+    <div class="reveal">
+      <div class="btn-row">
+        <button class="btn ghost" id="revealHelp">Gestufte Hilfestellung anzeigen</button>
+        <button class="btn ghost" id="revealSolution">Musterlösungsansatz anzeigen</button>
+        <button class="btn" id="restartGen">Neue Aufgabe erzeugen</button>
+      </div>
+      <div class="reveal-body" id="helpBody">
+        <h4>Aufbauhilfe</h4>${levelListHTML(OPERATOREN[opName].struktur[1])}
+        <h4>Formulierungshilfe</h4>${levelListHTML(OPERATOREN[opName].ausdruck[1])}
+        <p class="hint">Weitere Abstufungen (Leitfragen / Checkliste) finden Sie in Modul 05 unter dem Operator „${opName}“.</p>
+      </div>
+      <div class="reveal-body" id="solutionBody">
+        <h4>Gliederungsvorschlag (Ansatz, kein Fließtext!)</h4>
+        <ol>${modelOutline(opName, t.label).map(x=>`<li>${x}</li>`).join('')}</ol>
+        <p class="hint">Dies ist ein struktureller Ansatz, keine fertige Musterlösung — der eigentliche Inhalt (Argumente, Beispiele, Belege) muss von Ihnen anhand der gewählten Quellen selbst erarbeitet werden.</p>
+      </div>
+    </div>`;
+  document.getElementById('revealHelp').addEventListener('click', ()=> document.getElementById('helpBody').classList.toggle('open'));
+  document.getElementById('revealSolution').addEventListener('click', ()=> document.getElementById('solutionBody').classList.toggle('open'));
+  document.getElementById('restartGen').addEventListener('click', resetGenerator);
+  panel.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function shuffleKI(){ return [...KI_GENERIC].sort(()=>Math.random()-.5).slice(0,3); }
+function resetGenerator(){
+  genState = {topic:null, sources:[], op:null};
+  document.getElementById('resultPanel').style.display='none';
+  document.querySelectorAll('#topicChips .chip, #sourceChips .chip, #opChips .chip').forEach(c=>c.classList.remove('selected'));
+  document.getElementById('toStep2').disabled = true;
+  document.getElementById('toStep3').disabled = true;
+  document.getElementById('generateBtn').disabled = true;
+  goStep(1);
+}
+
+/* ===================== NAV & INIT ===================== */
+document.getElementById('dossierNav').addEventListener('click', e=>{
+  const btn = e.target.closest('button'); if(!btn) return;
+  document.querySelectorAll('.dossier-nav button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.module').forEach(m=>m.classList.remove('active'));
+  document.getElementById(btn.dataset.mod).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+document.getElementById('toStep2').addEventListener('click', ()=>goStep(2));
+document.getElementById('backStep1').addEventListener('click', ()=>goStep(1));
+document.getElementById('toStep3').addEventListener('click', ()=>goStep(3));
+document.getElementById('backStep2').addEventListener('click', ()=>goStep(2));
+document.getElementById('generateBtn').addEventListener('click', generateTask);
+
+renderGlossar();
+renderTimeline();
+renderMedia();
+renderPersp();
+renderMethoden();
+renderOperatorChips();
+renderTopicChips();
+renderSourceChips();
+renderOpChips();
+</script>
+</body>
+</html>
